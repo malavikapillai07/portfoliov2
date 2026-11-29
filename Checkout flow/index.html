@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>One Cart, Multiple Deliveries — Case Study · Malavika Pillai</title>
+  <title>One Cart, Multiple Addresses — Case Study · Malavika Pillai</title>
   <link rel="icon" type="image/png" href="../fav icon.PNG">
 
   <!-- Typography matching portfolio -->
@@ -206,14 +206,14 @@
        6. Project Title Header
        ========================================================================== */
     .case-header-block {
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
 
     .case-title {
-      font-size: clamp(2.45rem, 5.2vw, 3.4rem);
+      font-size: clamp(2.15rem, 6.4vw, 4.35rem);
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.035em;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
       color: var(--accent-green);
     }
 
@@ -267,8 +267,8 @@
        ========================================================================== */
     .what-if-section {
       width: 100%;
-      padding: 68px 0 68px;
-      margin: 0 0 48px;
+      padding: 52px 0 28px;
+      margin: 0;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
@@ -291,7 +291,8 @@
        ========================================================================== */
     .entire-flow-section {
       width: 100%;
-      margin: -24px 0 48px;
+      /* Cancels the 23.61% top transparent margin inside entire flow.png so Screen 01 sits right below the quote */
+      margin: calc(28px - 23.61%) 0 24px;
     }
 
     .entire-flow-canvas {
@@ -552,7 +553,7 @@
       }
 
       .case-title {
-        font-size: 2.25rem;
+        font-size: clamp(2.05rem, 8.6vw, 2.75rem);
       }
 
       .kutti-story-section {
@@ -566,8 +567,12 @@
       }
 
       .what-if-section {
-        padding: 48px 0 48px;
-        margin-bottom: 36px;
+        padding: 40px 0 22px;
+        margin-bottom: 0;
+      }
+
+      .entire-flow-section {
+        margin: calc(22px - 23.61%) 0 20px;
       }
 
       .entire-flow-canvas {
@@ -598,7 +603,7 @@
     <a href="../index.html" class="hud-pill" title="Return to Projects">
       <span class="hud-tag-dot"></span>
       <span>← Projects</span>
-      <span class="hud-crumb">/ One Cart, Multiple Deliveries</span>
+      <span class="hud-crumb">/ One Cart, Multiple Addresses</span>
     </a>
   </header>
 
@@ -607,7 +612,7 @@
 
     <!-- Project Title -->
     <div class="case-header-block">
-      <h1 class="case-title">One Cart, Multiple Deliveries</h1>
+      <h1 class="case-title">One Cart,<br>Multiple Addresses</h1>
     </div>
 
     <!-- Kutti on Left + Typography on Right -->
