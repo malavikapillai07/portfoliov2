@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Multi-Recipient Checkout Flow — Case Study · Malavika Pillai</title>
+  <title>One Cart, Multiple Deliveries — Case Study · Malavika Pillai</title>
   <link rel="icon" type="image/png" href="../fav icon.PNG">
 
   <!-- Typography matching portfolio -->
@@ -22,10 +22,10 @@
       --text-muted: #8c8c8c;
       --text-faint: #b3b3b3;
 
-      /* Editorial Green Palette harmonizing with the hero animation */
-      --accent-green: #246b3d;
-      --accent-green-dark: #184d2b;
-      --accent-green-mid: #2f854e;
+      /* Editorial Green Palette harmonizing with the checkout flow UI */
+      --accent-green: #1d7a5f;
+      --accent-green-dark: #145944;
+      --accent-green-mid: #249675;
 
       /* Portfolio Signature Cursor & Hover Orange */
       --accent-orange: #ff4d22;
@@ -180,7 +180,7 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--accent-green);
-      box-shadow: 0 0 6px rgba(36, 107, 61, 0.45);
+      box-shadow: 0 0 6px rgba(29, 122, 95, 0.45);
     }
 
     .hud-crumb {
@@ -199,36 +199,22 @@
       width: 100%;
       max-width: var(--column-width);
       margin: 0 auto;
-      padding: 104px 24px 110px;
+      padding: 132px 24px 110px;
     }
 
     /* ==========================================================================
-       6. Hero Opening GIF-Style Looping Video (Cropped to Hide Gemini Icon)
+       6. Project Title Header
        ========================================================================== */
-    .hero-gif-showcase {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 24px;
-      background-color: #4d8055;
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-      overflow: hidden;
-      margin-bottom: 64px;
-      transform: translateZ(0);
+    .case-header-block {
+      margin-bottom: 48px;
     }
 
-    .hero-loop-video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      /* Zoomed & anchored so hand+phone and "One Cart, Multiple Addresses" sit balanced
-         while the bottom-right Gemini sparkle watermark stays completely outside the frame */
-      transform-origin: 34% 32%;
-      transform: scale(1.28);
-      pointer-events: none;
-      user-select: none;
+    .case-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      color: var(--text-main);
     }
 
     /* ==========================================================================
@@ -240,7 +226,7 @@
       grid-template-columns: 220px 1fr;
       gap: 40px;
       align-items: center;
-      margin: 12px 0 96px;
+      margin: 0 0 84px;
     }
 
     .kutti-visual-col {
@@ -277,12 +263,12 @@
     }
 
     /* ==========================================================================
-       8. Next Scroll Beat: Green Centerpiece Question Typography
+       8. Green Centerpiece Question Typography
        ========================================================================== */
     .what-if-section {
       width: 100%;
-      padding: 84px 0 96px;
-      margin: 24px 0 40px;
+      padding: 68px 0 68px;
+      margin: 0 0 48px;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
@@ -301,7 +287,84 @@
     }
 
     /* ==========================================================================
-       9. Sitemap Footer (Identical to Home & Other Case Studies)
+       9. Entire Flow Showcase + Embedded Payment Processing Animation
+       ========================================================================== */
+    .entire-flow-section {
+      width: 100%;
+      margin: 0 0 48px;
+    }
+
+    .entire-flow-canvas {
+      position: relative;
+      width: 100%;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .entire-flow-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* Exact pixel-mapped slot over Screen 10 (Payment processing):
+       entire flow.png = 2880 x 27240
+       Screen 10 card = X: 192..971 (780w), Y: 22952..24639 (1688h) */
+    .payment-screen-video-slot {
+      position: absolute;
+      left: 6.6667%;
+      top: 84.2584%;
+      width: 27.0833%;
+      height: 6.1968%;
+      border-radius: 5.2% / 2.4%;
+      overflow: hidden;
+      background-color: #f6f8f7;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .payment-screen-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      /* Crops out the top black recording bar & bottom-right cursor cleanly */
+      transform-origin: 50% 44%;
+      transform: scale(1.18);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Preserves the right-hand callout connector line seamlessly over the animated screen */
+    .payment-callout-bridge {
+      position: absolute;
+      left: 25.6%;
+      top: 86.905%;
+      width: 8.18%;
+      height: 1.5px;
+      background-color: #21886e;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .payment-callout-bridge::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #21886e;
+      transform: translateY(-50%);
+    }
+
+    /* ==========================================================================
+       10. Sitemap Footer (Identical to Home & Other Case Studies)
        ========================================================================== */
     .sitemap-footer {
       margin-top: 80px;
@@ -479,22 +542,25 @@
     }
 
     /* ==========================================================================
-       10. Responsive Mobile Breakpoints
+       11. Responsive Mobile Breakpoints
        ========================================================================== */
     @media (max-width: 768px) {
       .case-study-stage {
-        padding: 94px 20px 80px;
+        padding: 108px 20px 80px;
       }
 
-      .hero-gif-showcase {
-        margin-bottom: 44px;
-        border-radius: 18px;
+      .case-header-block {
+        margin-bottom: 34px;
+      }
+
+      .case-title {
+        font-size: 1.95rem;
       }
 
       .kutti-story-section {
         grid-template-columns: 1fr;
         gap: 24px;
-        margin-bottom: 64px;
+        margin-bottom: 56px;
       }
 
       .kutti-illustration-img {
@@ -502,7 +568,12 @@
       }
 
       .what-if-section {
-        padding: 56px 0 64px;
+        padding: 48px 0 48px;
+        margin-bottom: 36px;
+      }
+
+      .entire-flow-canvas {
+        border-radius: 16px;
       }
 
       .sitemap-grid {
@@ -529,31 +600,19 @@
     <a href="../index.html" class="hud-pill" title="Return to Projects">
       <span class="hud-tag-dot"></span>
       <span>← Projects</span>
-      <span class="hud-crumb">/ Checkout Flow</span>
+      <span class="hud-crumb">/ One Cart, Multiple Deliveries</span>
     </a>
   </header>
 
   <!-- 5. Main Centered Column (Exact 760px Width Matching Portfolio Typography) -->
   <main class="case-study-stage">
 
-    <!-- First Visual Seen on Open: Looping GIF-Style Video (Zoomed to Crop Out Gemini Watermark) -->
-    <section class="hero-gif-showcase" id="heroGifSlot" aria-label="One Cart, Multiple Addresses walkthrough animation">
-      <video
-        id="heroLoopVideo"
-        class="hero-loop-video"
-        src="gemini_generated_video_4ede7f80.mp4"
-        autoplay
-        loop
-        muted
-        playsinline
-        webkit-playsinline
-        preload="auto"
-        disablepictureinpicture
-        disableremoteplayback
-      ></video>
-    </section>
+    <!-- Project Title -->
+    <div class="case-header-block">
+      <h1 class="case-title">One Cart, Multiple Deliveries</h1>
+    </div>
 
-    <!-- Right Under Video: Kutti on Left + Typography on Right -->
+    <!-- Kutti on Left + Typography on Right -->
     <section class="kutti-story-section">
       <div class="kutti-visual-col">
         <img src="kutti.png" alt="Illustration of shopper juggling gift box and phone" class="kutti-illustration-img" decoding="async">
@@ -565,11 +624,34 @@
       </div>
     </section>
 
-    <!-- Next Section Down: Green Typography Statement -->
+    <!-- Green Typography Statement -->
     <section class="what-if-section">
       <h2 class="what-if-quote">
         &ldquo;What if one cart could send items to different people, with one payment?&rdquo;
       </h2>
+    </section>
+
+    <!-- Entire Flow Image + Live Looping Payment Processing Screen Video -->
+    <section class="entire-flow-section" aria-label="Complete Checkout Flow Walkthrough">
+      <div class="entire-flow-canvas">
+        <img src="entire flow.png" alt="Entire Multi-Recipient Checkout Flow Screens" class="entire-flow-img" decoding="async">
+        <div class="payment-screen-video-slot" aria-hidden="true">
+          <video
+            id="paymentSuccessVideo"
+            class="payment-screen-video"
+            src="succes video.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            disableremoteplayback
+          ></video>
+        </div>
+        <span class="payment-callout-bridge" aria-hidden="true"></span>
+      </div>
     </section>
 
     <!-- Sitemap Footer -->
@@ -637,15 +719,15 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Ensure hero video plays silently & loops seamlessly like a GIF
-      const heroVideo = document.getElementById('heroLoopVideo');
-      if (heroVideo) {
-        heroVideo.muted = true;
-        heroVideo.defaultMuted = true;
-        heroVideo.play().catch(() => {});
-        heroVideo.addEventListener('ended', () => {
-          heroVideo.currentTime = 0;
-          heroVideo.play().catch(() => {});
+      // Ensure payment processing video plays silently & loops continuously
+      const paymentVideo = document.getElementById('paymentSuccessVideo');
+      if (paymentVideo) {
+        paymentVideo.muted = true;
+        paymentVideo.defaultMuted = true;
+        paymentVideo.play().catch(() => {});
+        paymentVideo.addEventListener('ended', () => {
+          paymentVideo.currentTime = 0;
+          paymentVideo.play().catch(() => {});
         });
       }
 
