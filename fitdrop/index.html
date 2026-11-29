@@ -262,8 +262,9 @@
     .live-studio-btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 12px 22px;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
       border-radius: var(--pill-radius);
       background: var(--accent-lime);
       color: #0b0b0b;
@@ -271,6 +272,8 @@
       font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
       box-shadow: 0 6px 24px rgba(200, 255, 0, 0.18);
     }
@@ -656,12 +659,12 @@
       line-height: 1.5;
     }
 
-    /* Hands-Free Gesture Section */
+    /* Hands-Free Gesture Section (Non-Repetitive Clean Layout) */
     .gesture-showcase-layout {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 24px;
-      align-items: center;
+      align-items: stretch;
       margin-top: 28px;
     }
 
@@ -671,6 +674,8 @@
       border: 1px solid var(--border-medium);
       background: #0d0d0d;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
     }
 
     .gesture-img-frame img {
@@ -682,73 +687,68 @@
     .gesture-specs-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .gesture-spec-item {
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
     }
 
     .gesture-spec-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .gesture-action-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
       color: var(--accent-lime);
-      text-transform: uppercase;
     }
 
     .gesture-spec-desc {
-      font-size: 0.83rem;
+      font-size: 0.86rem;
       color: var(--text-secondary);
-      line-height: 1.45;
+      line-height: 1.55;
     }
 
     /* Live Studio Launch Banner */
     .live-launch-banner {
       margin-top: 76px;
-      padding: 38px 34px;
-      border-radius: 24px;
-      background: linear-gradient(145deg, #15180d 0%, #0f0f0f 100%);
-      border: 1px solid var(--accent-lime-border);
+      padding: 34px 32px;
+      border-radius: 22px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-medium);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 28px;
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .live-launch-copy {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
     }
 
     .live-launch-copy h3 {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-main);
     }
 
     .live-launch-copy p {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      max-width: 430px;
       line-height: 1.55;
     }
 
@@ -981,7 +981,7 @@
   <header class="floating-hud">
     <a href="../index.html#otherProjectsSection" class="hud-pill" title="Return to Explorations">
       <span class="hud-tag-dot"></span>
-      <span>← Projects</span>
+      <span>← Explorations</span>
       <span class="hud-crumb">/ FitDrop</span>
     </a>
     <a href="https://fitdrop-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="hud-pill hud-live-pill">
@@ -994,7 +994,6 @@
 
     <!-- Hero Overview -->
     <section class="hero-block">
-      <span class="step-mono-tag">AR · VR Exploration · Web AR Studio</span>
       <h1 class="case-title">Fit<span>Drop.</span></h1>
       <p class="case-subtitle">
         A brand-agnostic, photo-to-AR virtual T-shirt try-on studio that turns everyday garment photos into a live, gesture-controlled fitting room right inside the browser.
@@ -1005,7 +1004,6 @@
           <span>Try FitDrop Live Studio</span>
           <span>↗</span>
         </a>
-        <span class="privacy-pill-note">100% In-Browser · Zero Cloud Upload</span>
       </div>
 
       <div class="hero-cover-card">
@@ -1014,12 +1012,12 @@
 
       <div class="meta-strip-grid">
         <div class="meta-item">
-          <span class="meta-label">Domain</span>
-          <span class="meta-value">AR · VR &amp; Spatial UX</span>
+          <span class="meta-label">Focus</span>
+          <span class="meta-value">Spatial &amp; Product UX</span>
         </div>
         <div class="meta-item">
           <span class="meta-label">Platform</span>
-          <span class="meta-value">Web AR (Local AI + Webcam)</span>
+          <span class="meta-value">Web Studio (Local AI + Webcam)</span>
         </div>
         <div class="meta-item">
           <span class="meta-label">Interaction</span>
@@ -1061,11 +1059,19 @@
 
     <!-- 02 · Secondary Research -->
     <section class="cs-section">
-      <span class="step-mono-tag">02 · Secondary Research</span>
-      <h2 class="cs-section-title">What Research Reveals About Virtual Try-On</h2>
+      <span class="step-mono-tag">02 · Research</span>
+      <h2 class="cs-section-title">Secondary Research</h2>
       <p class="cs-para">
-        Reviewing recent literature across AR retail adoption, multi-view garment synthesis, and body-scanning privacy shaped three core product principles for FitDrop:
+        Industry signals, apparel return data, and academic research on AR try-on adoption shaped FitDrop's direction:
       </p>
+
+      <div class="dark-media-frame" style="margin-bottom: 24px;">
+        <img src="assets/secondary-research-pins.png" alt="Secondary Research Pinboard — Virtual Mirror Market, UGC Trust, Apparel Return Rates, and AI Try-On" class="case-study-img" loading="lazy" decoding="async">
+        <div class="media-caption-bar">
+          <span>SECONDARY RESEARCH · MARKET GROWTH, APPAREL RETURNS &amp; VIRTUAL FITTING SIGNALS</span>
+          <span>CLICK TO EXPAND</span>
+        </div>
+      </div>
 
       <div class="three-col-cards">
         <div class="dark-info-card">
@@ -1187,6 +1193,14 @@
 
       <div class="retail-pitch-note">
         <strong style="color: var(--text-main);">Retail Pitch:</strong> A lightweight web tool that empowers indie e-commerce labels and Instagram thrift sellers to offer instant virtual try-ons over DMs and WhatsApp—reducing fit anxiety and abandoned carts.
+      </div>
+
+      <div class="dark-media-frame">
+        <img src="assets/introducing-fitdrop-logo.png" alt="Introducing FitDrop — Brand Wordmark Lockups and App Icon Identity" class="case-study-img" loading="lazy" decoding="async">
+        <div class="media-caption-bar">
+          <span>BRAND IDENTITY · FITDROP WORDMARK SYSTEM &amp; ICON SHOWCASE</span>
+          <span>CLICK TO EXPAND</span>
+        </div>
       </div>
     </section>
 
@@ -1343,34 +1357,23 @@
         <div class="gesture-specs-list">
           <div class="gesture-spec-item">
             <div class="gesture-spec-top">
-              <span>✋ Right Palm</span>
-              <span class="gesture-action-tag">Next Shirt</span>
+              <span>Multi-Tee Upload Queue</span>
             </div>
-            <p class="gesture-spec-desc">Cycle forward through your queued T-shirts without stepping toward the laptop.</p>
+            <p class="gesture-spec-desc">Queue 3–4 T-shirts into a single live session and flip back and forth across looks from across the room.</p>
           </div>
 
           <div class="gesture-spec-item">
             <div class="gesture-spec-top">
-              <span>🤚 Left Palm</span>
-              <span class="gesture-action-tag">Previous Shirt</span>
+              <span>Live Colorway Switcher</span>
             </div>
-            <p class="gesture-spec-desc">Jump back to compare a previous tee silhouette side-by-side in real time.</p>
+            <p class="gesture-spec-desc">Preview alternate T-shirt colorways against your skin tone on the fly without re-uploading new files.</p>
           </div>
 
           <div class="gesture-spec-item">
             <div class="gesture-spec-top">
-              <span>👍 Thumbs Up</span>
-              <span class="gesture-action-tag">Change Color</span>
+              <span>~1s Intentional Hold Filter</span>
             </div>
-            <p class="gesture-spec-desc">Switch live garment colorways on the fly without re-uploading new photos.</p>
-          </div>
-
-          <div class="gesture-spec-item">
-            <div class="gesture-spec-top">
-              <span>✌️ Peace Sign</span>
-              <span class="gesture-action-tag">3s Capture</span>
-            </div>
-            <p class="gesture-spec-desc">Triggers a 3-second countdown timer so solo shoppers can pose and snap Look Cards hands-free.</p>
+            <p class="gesture-spec-desc">Requires holding a pose briefly before firing—filtering out natural hand movement while turning or styling.</p>
           </div>
         </div>
       </div>
@@ -1379,13 +1382,12 @@
     <!-- 10 · Live Web App Launch -->
     <section class="live-launch-banner" aria-label="Launch FitDrop Live Website">
       <div class="live-launch-copy">
-        <span class="step-mono-tag" style="margin-bottom: 2px;">10 · Live Build</span>
+        <span class="step-mono-tag" style="margin-bottom: 2px;">10 · Live Studio</span>
         <h3>Test FitDrop in Your Browser</h3>
-        <p>Upload any T-shirt photo—or try the pre-loaded demo wardrobe with live webcam body tracking and hands-free gesture controls.</p>
+        <p>Try the pre-loaded demo tees or upload any T-shirt photo with live body tracking and gesture controls.</p>
       </div>
       <a href="https://fitdrop-three.vercel.app/" target="_blank" rel="noopener noreferrer" class="live-studio-btn">
-        <span>Access Live Website</span>
-        <span>↗</span>
+        <span>Access Live Website ↗</span>
       </a>
     </section>
 
