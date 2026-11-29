@@ -93,6 +93,7 @@
       loc.includes('/looplink') ||
       loc.includes('/reflexlabs') ||
       loc.includes('/checkout') ||
+      loc.includes('/fitdrop') ||
       document.querySelector('.case-study-stage, .cs-container, .case-container, .cs-section, .case-section, #wireframes, #heuristic-evaluation') !== null
     );
   }
