@@ -226,7 +226,7 @@
       grid-template-columns: 220px 1fr;
       gap: 40px;
       align-items: center;
-      margin: 0 0 84px;
+      margin: 0 0 88px;
     }
 
     .kutti-visual-col {
@@ -263,14 +263,12 @@
     }
 
     /* ==========================================================================
-       8. Green Centerpiece Question Typography
+       8. Green Centerpiece Question Typography (Clean, No Top/Bottom Lines)
        ========================================================================== */
     .what-if-section {
       width: 100%;
-      padding: 52px 0 28px;
+      padding: 12px 0 0;
       margin: 0;
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -287,38 +285,45 @@
     }
 
     /* ==========================================================================
-       9. Entire Flow Showcase + Embedded Payment Processing Animation
+       9. Individual Checkout Flow Screens (Left-Aligned with Content & Enlarged)
        ========================================================================== */
     .entire-flow-section {
-      width: 100%;
-      /* Cancels the 23.61% top transparent margin inside entire flow.png so Screen 01 sits right below the quote */
-      margin: calc(28px - 23.61%) 0 24px;
+      /* Left-aligned flush with page content (-0.635% offsets the 16px shadow margin inside 2520px slices)
+         and expanded up to 920px so phone screens & callout text read larger and clearer */
+      width: min(920px, calc(50vw + 332px));
+      margin-left: -0.635%;
+      margin-top: 92px;
+      margin-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
     }
 
-    .entire-flow-canvas {
+    .flow-step-item {
       position: relative;
       width: 100%;
-      background: transparent;
-      border: none;
-      box-shadow: none;
     }
 
-    .entire-flow-img {
+    /* Keep Screen 08's two stacked phone screens tightly grouped */
+    .flow-step-item.flow-step-grouped {
+      margin-top: -34px;
+    }
+
+    .flow-step-img {
       width: 100%;
       height: auto;
       display: block;
       user-select: none;
     }
 
-    /* Exact pixel-mapped slot over Screen 10 (Payment processing):
-       entire flow.png = 2880 x 27240
-       Screen 10 card = X: 192..971 (780w), Y: 22952..24639 (1688h) */
+    /* Exact pixel-mapped slot over Screen 10 (Payment processing) inside screen_10.png (2520 x 2030):
+       Card X: (192-176)=16 .. 796 (780w), Y: (22952-22660)=292 .. 1979 (1688h) */
     .payment-screen-video-slot {
       position: absolute;
-      left: 6.6667%;
-      top: 84.2584%;
-      width: 27.0833%;
-      height: 6.1968%;
+      left: 0.6349%;
+      top: 14.3842%;
+      width: 30.9524%;
+      height: 83.1527%;
       border-radius: 5.2% / 2.4%;
       overflow: hidden;
       background-color: #f6f8f7;
@@ -341,9 +346,9 @@
     /* Preserves the right-hand callout connector line seamlessly over the animated screen */
     .payment-callout-bridge {
       position: absolute;
-      left: 25.6%;
-      top: 86.905%;
-      width: 8.18%;
+      left: 22.18%;
+      top: 49.926%;
+      width: 9.405%;
       height: 1.5px;
       background-color: #21886e;
       z-index: 3;
@@ -567,16 +572,18 @@
       }
 
       .what-if-section {
-        padding: 40px 0 22px;
-        margin-bottom: 0;
+        padding: 8px 0 0;
       }
 
       .entire-flow-section {
-        margin: calc(22px - 23.61%) 0 20px;
+        width: 100.635%;
+        margin-left: -0.635%;
+        margin-top: 56px;
+        gap: 36px;
       }
 
-      .entire-flow-canvas {
-        border-radius: 16px;
+      .flow-step-item.flow-step-grouped {
+        margin-top: -20px;
       }
 
       .sitemap-grid {
@@ -627,17 +634,47 @@
       </div>
     </section>
 
-    <!-- Green Typography Statement -->
+    <!-- Green Typography Statement (No Divider Lines) -->
     <section class="what-if-section">
       <h2 class="what-if-quote">
         &ldquo;What if one cart could send items to different people, with one payment?&rdquo;
       </h2>
     </section>
 
-    <!-- Entire Flow Image + Live Looping Payment Processing Screen Video -->
+    <!-- Checkout Walkthrough: Individual Clickable Screen Slices -->
     <section class="entire-flow-section" aria-label="Complete Checkout Flow Walkthrough">
-      <div class="entire-flow-canvas">
-        <img src="entire flow.png" alt="Entire Multi-Recipient Checkout Flow Screens" class="entire-flow-img" decoding="async">
+      <div class="flow-step-item">
+        <img src="screens/screen_01.png" alt="Screen 01 — Cart" class="flow-step-img case-study-img" loading="eager" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_02.png" alt="Screen 02 — Select recipient" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_03.png" alt="Screen 03 — Items categorised to Dad" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_04.png" alt="Screen 04 — Select additional item" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_05.png" alt="Screen 05 — Add new recipient" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_06.png" alt="Screen 06 — Recipient details form" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_07.png" alt="Screen 07 — Filled recipient details" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_08a.png" alt="Screen 08 — Recipient selection" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item flow-step-grouped">
+        <img src="screens/screen_08b.png" alt="Screen 08 — Categorised bag overview" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_09.png" alt="Screen 09 — Payment" class="flow-step-img case-study-img" loading="lazy" decoding="async">
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_10.png" alt="Screen 10 — Payment processing" class="flow-step-img case-study-img" loading="lazy" decoding="async">
         <div class="payment-screen-video-slot" aria-hidden="true">
           <video
             id="paymentSuccessVideo"
@@ -654,6 +691,9 @@
           ></video>
         </div>
         <span class="payment-callout-bridge" aria-hidden="true"></span>
+      </div>
+      <div class="flow-step-item">
+        <img src="screens/screen_11.png" alt="Screen 11 — Order confirmation" class="flow-step-img case-study-img" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -761,7 +801,7 @@
         scheduleCursor();
       }, { passive: true });
 
-      const interactiveTargets = document.querySelectorAll('a, button, .hud-pill');
+      const interactiveTargets = document.querySelectorAll('a, button, .hud-pill, .flow-step-img');
       interactiveTargets.forEach((el) => {
         el.addEventListener('mouseenter', () => {
           cursorScale = 1.35;
